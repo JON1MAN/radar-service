@@ -1,3 +1,27 @@
+app:
+  db:
+    driver: ${DATABASE_DRIVER}
+    port: ${DATABASE_PORT}
+    database: ${DATABASE_NAME}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    host: ${DATABASE_HOST}
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+  level:
+    root: INFO
+    org.springframework: INFO
+    org.springframework.web: DEBUG
+    org.hibernate: WARN
+    com.example.myapp: DEBUG
+
 spring:
   application:
-    name: demo
+    name: radar-service
+  r2dbc:
+    url: "r2dbc:{app.db.driver}://{app.db.host}:{app.db.port}/{app.db.database}"
+    username: {app.db.username}
+    password: {app.db.password}
+
